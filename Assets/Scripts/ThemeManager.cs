@@ -3,17 +3,34 @@ using UnityEngine;
 public class ThemeManager : MonoBehaviour
 {
     public SpriteRenderer ballSpriteRenderer;
-    public Sprite[] ballSkins; 
+    public Sprite[] ballSkins;
 
-    private int currentThemeIndex = 0; 
+    private int currentThemeIndex = -1;
 
     public void CheckScore(int score)
     {
-        int newThemeIndex = Mathf.Min(score / 100, ballSkins.Length - 1);
+        int newThemeIndex = -1;
+
+        if (score >= 600)
+        {
+            int loopedIndex = ((score - 600) / 50) % ballSkins.Length;
+            newThemeIndex = loopedIndex;
+        }
+        else if (score >= 550) newThemeIndex = 11;
+        else if (score >= 500) newThemeIndex = 10;
+        else if (score >= 450) newThemeIndex = 9;
+        else if (score >= 400) newThemeIndex = 8;
+        else if (score >= 350) newThemeIndex = 7;
+        else if (score >= 300) newThemeIndex = 6;
+        else if (score >= 250) newThemeIndex = 5;
+        else if (score >= 200) newThemeIndex = 4;
+        else if (score >= 150) newThemeIndex = 3;
+        else if (score >= 100) newThemeIndex = 2;
+        else if (score >= 50) newThemeIndex = 1;
+        else newThemeIndex = 0;
 
         if (newThemeIndex != currentThemeIndex)
         {
-            Debug.Log($"Theme index changed from {currentThemeIndex} to {newThemeIndex}");
             currentThemeIndex = newThemeIndex;
             ApplyTheme(currentThemeIndex);
         }
@@ -21,8 +38,6 @@ public class ThemeManager : MonoBehaviour
 
     void ApplyTheme(int index)
     {
-        Debug.Log($"ApplyTheme called with index {index}");
-
         if (ballSkins != null && index < ballSkins.Length)
         {
             AdjustSpriteScale(ballSpriteRenderer, ballSkins[index]);
@@ -43,7 +58,6 @@ public class ThemeManager : MonoBehaviour
 
         if (newSize.x == 0 || newSize.y == 0)
         {
-            Debug.LogWarning("New sprite has zero size! Scale not adjusted.");
             return;
         }
 

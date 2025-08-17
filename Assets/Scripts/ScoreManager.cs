@@ -20,16 +20,13 @@ public class ScoreManager : MonoBehaviour
 
         score += amount;
         UpdateScoreUI();
-
-        if (themeManager != null)
-        {
-            themeManager.CheckScore(score);
-        }
+        themeManager?.CheckScore(score);
     }
 
     private void UpdateScoreUI()
     {
-        scoreText.text = "" + score;
+        if (scoreText != null)
+            scoreText.text = score.ToString();
     }
 
     public int GetScore()
