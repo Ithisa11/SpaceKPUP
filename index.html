@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فوتبال کهکشانی - آیکون های بازی</title>
+    <style>
+        body {
+            font-family: 'Tahoma', 'Arial', sans-serif;
+            background: linear-gradient(135deg, #0a0a15, #1a1a2e, #16213e, #0f0f23);
+            background-size: 400% 400%;
+            animation: cosmicShift 15s ease infinite;
+            color: white;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            overflow-x: auto;
+            position: relative;
+        }
+        
+        @keyframes cosmicShift {
+            0%, 100% { background-position: 0% 50%; }
+            25% { background-position: 100% 25%; }
+            50% { background-position: 75% 75%; }
+            75% { background-position: 25% 100%; }
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .title {
+            font-size: 2.5rem;
+            background: linear-gradient(45deg, #00d4ff, #ff006e, #8338ec, #3a86ff);
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 3s ease infinite;
+            margin-bottom: 30px;
+            text-shadow: 0 0 30px rgba(0, 212, 255, 0.5);
+        }
+        
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        .icons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        .icon-container {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+            border-radius: 20px;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-align: center;
+        }
+        
+        .icon-container:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(0, 212, 255, 0.3);
+            border-color: #00d4ff;
+        }
+        
+        .icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 15px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .icon::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, #ff006e, #8338ec, #3a86ff, #00d4ff);
+            border-radius: inherit;
+            z-index: -1;
+            animation: rotate 3s linear infinite;
+        }
+        
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .main-icon { background: radial-gradient(circle, #ff006e, #8338ec); }
+        .ship-icon { background: radial-gradient(circle, #00d4ff, #3a86ff); }
+        .ball-icon { background: radial-gradient(circle, #ffbe0b, #fb8500); }
+        .heart-icon { background: radial-gradient(circle, #f72585, #b5179e); }
+        .coin-icon { background: radial-gradient(circle, #ffd60a, #ffba08); }
+        .power-icon { background: radial-gradient(circle, #06ffa5, #0d7377); }
+        .settings-icon { background: radial-gradient(circle, #9d4edd, #7209b7); }
+        .trophy-icon { background: radial-gradient(circle, #f77f00, #fcbf49); }
+        
+        .icon-title {
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #00d4ff;
+        }
+        
+        .icon-desc {
+            font-size: 0.75rem;
+            opacity: 0.8;
+            line-height: 1.3;
+        }
+        
+        .project-info {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+            border-radius: 15px;
+            padding: 25px;
+            margin: 40px 0;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            text-align: center;
+        }
+        
+        .project-title {
+            color: #ff006e;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .floating-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+        }
+        
+        .star.small {
+            width: 1px;
+            height: 1px;
+            animation: starFloat 4s infinite ease-in-out, twinkle 3s infinite ease-in-out;
+        }
+        
+        .star.medium {
+            width: 2px;
+            height: 2px;
+            box-shadow: 0 0 4px rgba(255, 255, 255, 0.8);
+            animation: starFloat 6s infinite ease-in-out, twinkle 3s infinite ease-in-out;
+        }
+        
+        .star.large {
+            width: 3px;
+            height: 3px;
+            box-shadow: 0 0 6px rgba(255, 255, 255, 0.9);
+            animation: starFloat 8s infinite ease-in-out, twinkle 3s infinite ease-in-out;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+        
+        @keyframes starFloat {
+            0%, 100% { 
+                transform: translate(0, 0) rotate(0deg);
+            }
+            25% { 
+                transform: translate(10px, -15px) rotate(90deg);
+            }
+            50% { 
+                transform: translate(-5px, -25px) rotate(180deg);
+            }
+            75% { 
+                transform: translate(-15px, -10px) rotate(270deg);
+            }
+        }
+        
+        .galaxy {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(ellipse at center, 
+                rgba(138, 43, 226, 0.3) 0%,
+                rgba(75, 0, 130, 0.2) 30%,
+                rgba(25, 25, 112, 0.1) 60%,
+                transparent 100%);
+            animation: rotateGalaxy 60s linear infinite;
+        }
+        
+        .galaxy::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80%;
+            height: 20%;
+            background: linear-gradient(90deg, 
+                transparent 0%,
+                rgba(255, 255, 255, 0.1) 25%,
+                rgba(255, 255, 255, 0.2) 50%,
+                rgba(255, 255, 255, 0.1) 75%,
+                transparent 100%);
+            border-radius: 50%;
+            animation: spiralArm 30s linear infinite;
+        }
+        
+        .galaxy::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(120deg);
+            width: 80%;
+            height: 20%;
+            background: linear-gradient(90deg, 
+                transparent 0%,
+                rgba(255, 255, 255, 0.08) 25%,
+                rgba(255, 255, 255, 0.15) 50%,
+                rgba(255, 255, 255, 0.08) 75%,
+                transparent 100%);
+            border-radius: 50%;
+            animation: spiralArm 30s linear infinite reverse;
+        }
+        
+        @keyframes rotateGalaxy {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        @keyframes spiralArm {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+        
+        .nebula {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(ellipse at center,
+                rgba(255, 0, 110, 0.15) 0%,
+                rgba(131, 56, 236, 0.1) 40%,
+                rgba(0, 212, 255, 0.05) 70%,
+                transparent 100%);
+            animation: nebulaPulse 8s ease-in-out infinite;
+        }
+        
+        @keyframes nebulaPulse {
+            0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.3; }
+            50% { transform: scale(1.2) rotate(180deg); opacity: 0.6; }
+        }
+        
+        .shooting-star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #fff, 0 0 16px #fff;
+            animation: shootingStar 4s linear infinite;
+        }
+        
+        .shooting-star::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            height: 2px;
+            width: 50px;
+            background: linear-gradient(90deg, rgba(255, 255, 255, 1) 0%, transparent 100%);
+            transform-origin: right;
+        }
+        
+        @keyframes shootingStar {
+            0% {
+                transform: translateX(-100px) translateY(100px);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateX(100vw) translateY(-100px);
+                opacity: 0;
+            }
+        }
+        
+        .download-section {
+            margin: 40px 0;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .download-btn {
+            background: linear-gradient(45deg, #00d4ff, #3a86ff);
+            padding: 15px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        .download-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(0, 212, 255, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-elements" id="stars"></div>
+    
+    <div class="container">
+        <h1 class="title">🌌 فوتبال کهکشانی 🚀</h1>
+        
+        <div class="project-info">
+            <div class="project-title">پروژه درس بازی سازی - مدیسا جوادی راد و مریم همپایی</div>
+            <p>فوتبال کهکشانی یک بازی چالشی با جلوه های تصویری خاص برای سرگرمی بیشتر کاربر است. این بازی هم برای اندروید و هم برای ویندوز طراحی شده است.</p>
+        </div>
+        
+        <center>
+        <div class="icons-grid">
+            <div class="icon-container">
+                <div class="icon main-icon">🌌</div>
+                <div class="icon-title">آیکون اصلی بازی</div>
+                <div class="icon-desc">نماد اصلی فوتبال کهکشانی</div>
+            </div>
+            
+            <div class="icon-container">
+                <div class="icon ship-icon">🚀</div>
+                <div class="icon-title">سفینه فضایی</div>
+                <div class="icon-desc">کنترل توپ با سفینه</div>
+            </div>
+            
+            <div class="icon-container">
+                <div class="icon ball-icon">⚽</div>
+                <div class="icon-title">توپ کهکشانی</div>
+                <div class="icon-desc">توپ های متنوع با افزایش امتیاز</div>
+            </div>
+            
+            <div class="icon-container">
+                <div class="icon heart-icon">❤️</div>
+                <div class="icon-title">جان (Life)</div>
+                <div class="icon-desc">سه جان در ابتدای بازی</div>
+            </div>
+            
+            <div class="icon-container">
+                <div class="icon coin-icon">🪙</div>
+                <div class="icon-title">سکه و امتیاز</div>
+                <div class="icon-desc">شارژ حساب برای خرید</div>
+            </div>
+            
+            <div class="icon-container">
+                <div class="icon power-icon">⚡</div>
+                <div class="icon-title">معجون کمکی</div>
+                <div class="icon-desc">ترمیم جان های از دست رفته</div>
+            </div>
+            
+            <div class="icon-container">
+                <div class="icon settings-icon">⚙️</div>
+                <div class="icon-title">تنظیمات</div>
+                <div class="icon-desc">کنترل صدا و گرافیک</div>
+            </div>
+            
+            <div class="icon-container">
+                <div class="icon trophy-icon">🏆</div>
+                <div class="icon-title">جدول امتیازات</div>
+                <div class="icon-desc">رکوردها و دستاوردها</div>
+            </div>
+        </div>
+        </center>
+        
+        <div class="download-section">
+            <button class="download-btn">📱 دانلود برای اندروید</button>
+            <button class="download-btn">💻 دانلود برای ویندوز</button>
+        </div>
+        
+        <div class="project-info" style="background: linear-gradient(145deg, rgba(0, 212, 255, 0.1), rgba(255, 0, 110, 0.1));">
+            <h3 style="color: #00d4ff; text-align: center;">ویژگی های بازی</h3>
+            <ul style="text-align: right; line-height: 1.8;">
+                <li>🎮 کنترل با موس، تاچ و کیبورد</li>
+                <li>🛒 فروشگاه داخل بازی برای خرید افکت ها</li>
+                <li>📈 افزایش سرعت با بالا رفتن امتیاز</li>
+                <li>💫 جلوه های تصویری خاص کهکشانی</li>
+                <li>🏥 سیستم معجون های کمکی</li>
+                <li>🌟 انواع مختلف توپ با پیشرفت در بازی</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // Create animated starfield with different star types
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            const numberOfStars = 200;
+            
+            for (let i = 0; i < numberOfStars; i++) {
+                const star = document.createElement('div');
+                const starType = Math.random();
+                
+                if (starType < 0.6) {
+                    star.className = 'star small';
+                } else if (starType < 0.9) {
+                    star.className = 'star medium';
+                } else {
+                    star.className = 'star large';
+                }
+                
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                
+                // Randomize both animation delays and durations for more variety
+                star.style.setProperty('--twinkle-delay', Math.random() * 3 + 's');
+                star.style.setProperty('--float-delay', Math.random() * 8 + 's');
+                star.style.setProperty('--float-duration', (Math.random() * 4 + 4) + 's');
+                
+                // Apply the delays
+                star.style.animationDelay = `${Math.random() * 3}s, ${Math.random() * 8}s`;
+                star.style.animationDuration = `3s, ${Math.random() * 4 + 4}s`;
+                
+                starsContainer.appendChild(star);
+            }
+        }
+        
+        // Create spiral galaxies
+        function createGalaxies() {
+            const starsContainer = document.getElementById('stars');
+            const numberOfGalaxies = 3;
+            
+            for (let i = 0; i < numberOfGalaxies; i++) {
+                const galaxy = document.createElement('div');
+                galaxy.className = 'galaxy';
+                
+                const size = Math.random() * 150 + 100;
+                galaxy.style.width = size + 'px';
+                galaxy.style.height = size + 'px';
+                galaxy.style.left = Math.random() * 80 + 10 + '%';
+                galaxy.style.top = Math.random() * 80 + 10 + '%';
+                galaxy.style.animationDuration = (Math.random() * 40 + 40) + 's';
+                galaxy.style.animationDelay = Math.random() * 20 + 's';
+                
+                starsContainer.appendChild(galaxy);
+            }
+        }
+        
+        // Create colorful nebulas
+        function createNebulas() {
+            const starsContainer = document.getElementById('stars');
+            const numberOfNebulas = 4;
+            
+            for (let i = 0; i < numberOfNebulas; i++) {
+                const nebula = document.createElement('div');
+                nebula.className = 'nebula';
+                
+                const size = Math.random() * 200 + 150;
+                nebula.style.width = size + 'px';
+                nebula.style.height = size * 0.7 + 'px';
+                nebula.style.left = Math.random() * 70 + 15 + '%';
+                nebula.style.top = Math.random() * 70 + 15 + '%';
+                nebula.style.animationDelay = Math.random() * 8 + 's';
+                nebula.style.animationDuration = (Math.random() * 4 + 6) + 's';
+                
+                starsContainer.appendChild(nebula);
+            }
+        }
+        
+        // Create shooting stars
+        function createShootingStars() {
+            const starsContainer = document.getElementById('stars');
+            
+            function addShootingStar() {
+                const shootingStar = document.createElement('div');
+                shootingStar.className = 'shooting-star';
+                shootingStar.style.left = '-100px';
+                shootingStar.style.top = Math.random() * 50 + '%';
+                shootingStar.style.animationDuration = (Math.random() * 2 + 3) + 's';
+                
+                starsContainer.appendChild(shootingStar);
+                
+                setTimeout(() => {
+                    shootingStar.remove();
+                }, 5000);
+            }
+            
+            // Create shooting stars periodically
+            setInterval(addShootingStar, Math.random() * 8000 + 5000);
+            
+            // Create initial shooting star
+            setTimeout(addShootingStar, 2000);
+        }
+        
+        // Add click effects to icons
+        document.querySelectorAll('.icon-container').forEach(container => {
+            container.addEventListener('click', function() {
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 150);
+            });
+        });
+        
+        // Initialize cosmic background
+        createStars();
+        createGalaxies();
+        createNebulas();
+        createShootingStars();
+        
+        // Add floating animation to download buttons
+        document.querySelectorAll('.download-btn').forEach((btn, index) => {
+            btn.style.animationDelay = index * 0.2 + 's';
+            btn.addEventListener('mouseover', function() {
+                this.innerHTML = this.innerHTML + ' ✨';
+            });
+            btn.addEventListener('mouseleave', function() {
+                this.innerHTML = this.innerHTML.replace(' ✨', '');
+            });
+        });
+    </script>
+</body>
+</html>
